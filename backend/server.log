@@ -1,0 +1,15 @@
+
+> todo-backend@1.0.0 dev
+> nodemon server.js
+
+[33m[nodemon] 3.1.11[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node server.js`[39m
+✅ MongoDB connected successfully
+🚀 Server running on http://localhost:5000
+📊 Database: todo_app
+🔑 API endpoints:
+   http://localhost:5000/api/auth
+   http://localhost:5000/api/tasks

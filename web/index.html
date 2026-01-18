@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo打卡系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 导航栏 -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-tasks"></i>
+                <span>Todo打卡</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" id="nav-home" class="nav-link active"><i class="fas fa-home"></i> 首页</a>
+                <a href="#" id="nav-tasks" class="nav-link"><i class="fas fa-list-check"></i> 任务</a>
+                <a href="#" id="nav-stats" class="nav-link"><i class="fas fa-chart-line"></i> 统计</a>
+                <div class="user-section">
+                    <span id="user-email" class="user-email">未登录</span>
+                    <button id="logout-btn" class="btn btn-logout">退出</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 登录/注册页面 -->
+        <div id="auth-page" class="page active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1><i class="fas fa-tasks"></i> Todo打卡系统</h1>
+                    <p>记录你的每一天，成就更好的自己</p>
+                </div>
+                
+                <div class="auth-tabs">
+                    <button id="login-tab" class="auth-tab active">登录</button>
+                    <button id="register-tab" class="auth-tab">注册</button>
+                </div>
+                
+                <!-- 登录表单 -->
+                <div id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email"><i class="fas fa-envelope"></i> 邮箱</label>
+                        <input type="email" id="login-email" placeholder="输入邮箱" value="demo@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password"><i class="fas fa-lock"></i> 密码</label>
+                        <input type="password" id="login-password" placeholder="输入密码" value="demopass">
+                    </div>
+                    <button id="login-btn" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                    <div class="demo-account">
+                        <p>测试账号：demo@example.com / demopass</p>
+                    </div>
+                </div>
+                
+                <!-- 注册表单 -->
+                <div id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-username"><i class="fas fa-user"></i> 用户名</label>
+                        <input type="text" id="register-username" placeholder="输入用户名">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email"><i class="fas fa-envelope"></i> 邮箱</label>
+                        <input type="email" id="register-email" placeholder="输入邮箱">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password"><i class="fas fa-lock"></i> 密码</label>
+                        <input type="password" id="register-password" placeholder="输入密码（至少6位）">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm"><i class="fas fa-lock"></i> 确认密码</label>
+                        <input type="password" id="register-confirm" placeholder="再次输入密码">
+                    </div>
+                    <button id="register-btn" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> 注册
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主页面 -->
+        <div id="main-page" class="page">
+            <!-- 今日概览 -->
+            <div class="overview">
+                <div class="overview-card">
+                    <div class="overview-icon" style="background-color: #4CAF50;">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="total-tasks">0</h3>
+                        <p>总任务数</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon" style="background-color: #2196F3;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="completed-tasks">0</h3>
+                        <p>已完成</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon" style="background-color: #FF9800;">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="streak-days">0</h3>
+                        <p>连续打卡</p>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon" style="background-color: #9C27B0;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="completion-rate">0%</h3>
+                        <p>完成率</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速打卡 -->
+            <div class="quick-checkin">
+                <h2><i class="fas fa-bolt"></i> 快速打卡</h2>
+                <div id="checkin-tasks" class="checkin-list">
+                    <!-- 任务卡片将通过JS动态生成 -->
+                </div>
+                <button id="quick-checkin-btn" class="btn btn-primary">
+                    <i class="fas fa-check"></i> 一键打卡选中任务
+                </button>
+            </div>
+
+            <!-- 任务管理 -->
+            <div class="task-management">
+                <div class="section-header">
+                    <h2><i class="fas fa-list-check"></i> 任务管理</h2>
+                    <button id="add-task-btn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> 添加任务
+                    </button>
+                </div>
+                
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="pending">进行中</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+                
+                <div id="tasks-list" class="tasks-list">
+                    <!-- 任务列表将通过JS动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计页面 -->
+        <div id="stats-page" class="page">
+            <div class="stats-container">
+                <h2><i class="fas fa-chart-line"></i> 统计信息</h2>
+                
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <h3>📊 任务分布</h3>
+                        <div id="category-chart" class="chart-placeholder">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3>📅 最近打卡</h3>
+                        <div id="recent-checkins" class="recent-checkins">
+                            <!-- 最近打卡记录 -->
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3>⭐ 优先级分布</h3>
+                        <div id="priority-chart" class="chart-placeholder">
+                            <canvas id="priorityChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-card">
+                        <h3>🔥 连续打卡</h3>
+                        <div class="streak-info">
+                            <div class="streak-big">
+                                <span id="current-streak">0</span>
+                                <small>当前连续天数</small>
+                            </div>
+                            <div class="streak-big">
+                                <span id="longest-streak">0</span>
+                                <small>最长连续天数</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 添加任务模态框 -->
+        <div id="add-task-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-plus"></i> 添加新任务</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="task-title">任务标题</label>
+                        <input type="text" id="task-title" placeholder="例如：晨跑30分钟">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-description">任务描述（可选）</label>
+                        <textarea id="task-description" placeholder="描述任务详情"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-category">分类</label>
+                            <select id="task-category">
+                                <option value="工作">💼 工作</option>
+                                <option value="学习">📚 学习</option>
+                                <option value="健康">❤️ 健康</option>
+                                <option value="生活">🏠 生活</option>
+                                <option value="个人成长">🎯 个人成长</option>
+                                <option value="其他">🔧 其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-priority">优先级</label>
+                            <select id="task-priority">
+                                <option value="1">★ 低</option>
+                                <option value="2">★★ 中低</option>
+                                <option value="3" selected>★★★ 中</option>
+                                <option value="4">★★★★ 高</option>
+                                <option value="5">★★★★★ 紧急</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="task-recurring">
+                                <span>每日重复</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-duedate">截止日期</label>
+                            <input type="date" id="task-duedate">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary close-modal">取消</button>
+                    <button id="save-task-btn" class="btn btn-primary">保存任务</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息提示 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- 引入Chart.js用于图表 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 主JS文件 -->
+    <script src="js/app.js"></script>
+</body>
+</html>
